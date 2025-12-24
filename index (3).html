@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أونو برو - نسخة العم</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <div id="setup-screen" class="glass-panel">
+            <h1>🃏 أونو أونلاين</h1>
+            <div class="connection-info">
+                <p>رقم تعريفك الخاص:</p>
+                <div id="my-id" class="id-badge">جاري استخراج الرقم...</div>
+                <p class="hint">أرسل الكود أعلاه لصديقك ليلعب معك</p>
+            </div>
+            <div class="join-action">
+                <input type="text" id="peer-id-input" placeholder="أدخل كود صديقك هنا...">
+                <button onclick="connectToFriend()" class="btn-main">اتصال بالصديق</button>
+            </div>
+        </div>
+
+        <div id="game-play" style="display:none;">
+            <div id="status-bar">انتظر دورك...</div>
+            
+            <div class="opponent-section">
+                <div id="opponent-hand" class="hand-mini"></div>
+                <div class="badge">بطاقات الخصم: <span id="opp-count">0</span></div>
+            </div>
+
+            <div id="table-center">
+                <div class="deck-stack" onclick="drawCard()">
+                    <div class="deck-inner">UNO</div>
+                </div>
+                <div id="discard-pile" class="card-main"></div>
+            </div>
+
+            <div class="player-section">
+                <h3>بطاقاتك</h3>
+                <div id="player-hand" class="hand-full"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="color-picker" class="modal">
+        <div class="modal-content">
+            <h3>اختر اللون الجديد:</h3>
+            <div class="color-grid">
+                <div onclick="selectWildColor('red')" class="color-btn red-bg"></div>
+                <div onclick="selectWildColor('blue')" class="color-btn blue-bg"></div>
+                <div onclick="selectWildColor('green')" class="color-btn green-bg"></div>
+                <div onclick="selectWildColor('yellow')" class="color-btn yellow-bg"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
